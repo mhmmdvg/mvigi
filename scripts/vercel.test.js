@@ -27,3 +27,18 @@ test("the answer itself is unchanged", async () => {
     const image = await answer(png, { headers: { "content-type": "image/png" } })
     expect(new Uint8Array(await image.arrayBuffer())).toEqual(png)
 })
+
+test("a query no page takes is dropped before the server sees it, and never leads off the site", async () => {
+    const go = async (path) => {
+        let asked = false
+        const serve = withCache(async () => ((asked = true), new Response("")))
+        const { status, headers } = await serve(new Request(`http://localhost${path}`))
+        return [status, headers.get("location"), asked]
+    }
+    expect(await go("/blog?x=1")).toEqual([308, "/blog", false])
+    expect(await go("/blog?x=%zz")).toEqual([308, "/blog", false])
+    expect(await go("//evil.example/a?x=1")).toEqual([308, "/evil.example/a", false])
+    expect(await go("/api/og?title=a&x=1")).toEqual([308, "/api/og", false])
+    expect(await go("/api/og?title=a%20b")).toEqual([200, null, true])
+    expect(await go("/blog")).toEqual([200, null, true])
+})
