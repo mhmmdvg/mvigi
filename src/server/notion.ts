@@ -2,7 +2,6 @@ import { type Block, ContentError, type Detail, type Entry, type Run } from "#do
 import { labs } from "#lib/labs"
 import { Content } from "#queries/content"
 import { Effect, Layer } from "effect"
-import { highlight } from "./highlight.ts"
 
 const notion = async (path: string, body?: object): Promise<any> => {
     const response = await fetch(`${process.env.NOTION_API_URL ?? "https://api.notion.com"}/v1/${path}`, {
@@ -44,13 +43,16 @@ const toRun = (part: any): Run => ({
     code: part.annotations.code
 })
 
+/** Loaded only for a page that has code: the highlighter and its grammars are big. */
+const highlightBlock = async (text: string, lang: string) => (await import("./highlight.ts")).highlight(text, lang)
+
 export const toBlock = async (block: any, children: ReadonlyArray<Block> = []): Promise<Block> => {
     const data = block[block.type] ?? {}
     return {
         type: block.type,
         runs: (data.rich_text ?? data.caption ?? []).map(toRun),
         url: safeUrl(data.url ?? data.external?.url ?? data.file?.url),
-        code: block.type === "code" ? await highlight(plain(data.rich_text), data.language) : null,
+        code: block.type === "code" ? await highlightBlock(plain(data.rich_text), data.language) : null,
         checked: data.checked === true,
         children
     }
@@ -95,13 +97,12 @@ const detail = async (slug: string): Promise<Detail | null> => {
           ).results[0]
         : undefined
     if (!row && !lab) return null
-    const [blocks, sources, css] = await Promise.all([
+    const [blocks, code] = await Promise.all([
         row ? getBlocks(row.id) : [],
-        lab ? import("./sources.ts").then(({ labSources }) => labSources(lab.slug)) : null,
-        lab?.css ? highlight(lab.css, "css") : null
+        lab ? import("virtual:lab-code").then((labs) => labs.default[lab.slug]) : null
     ])
     const entry = row ? toEntry(row) : labEntry(lab!)
-    return { entry, blocks, sources, css }
+    return { entry, blocks, sources: code?.sources ?? null, css: code?.css ?? null }
 }
 
 /** A lab that isn't in Notion yet. */
