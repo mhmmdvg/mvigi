@@ -1,0 +1,11 @@
+{
+    "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+    "files": { "includes": ["**", "!dist", "!.idea"] },
+    "formatter": { "indentStyle": "space", "indentWidth": 4, "lineWidth": 120 },
+    "javascript": {
+        "formatter": { "quoteStyle": "double", "semicolons": "asNeeded", "trailingCommas": "none", "arrowParentheses": "always" }
+    },
+    "css": { "parser": { "tailwindDirectives": true } },
+    "linter": { "enabled": false },
+    "assist": { "enabled": false }
+}

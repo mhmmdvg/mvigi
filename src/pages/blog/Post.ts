@@ -1,0 +1,65 @@
+import { GetDetail } from "#queries/content"
+import { Html } from "@effect/ui/html"
+import { Schema } from "effect"
+import { AsyncResult } from "effect/reactivity"
+import { pageHead } from "#lib/site"
+import { BlurFade } from "#ui/blur-fade"
+import { Notice } from "#ui/cards"
+import { Prose } from "#ui/prose"
+import { PostSkeleton } from "#ui/skeleton"
+import { ShareBar } from "#ui/share-bar"
+import { AppRoute } from "../../routes.ts"
+
+// Called in the view: a link prints under the Router's base.
+const back = () => ({ href: AppRoute.Blog.href(), label: "back to all post" })
+
+export const Post = Html.component({
+    name: "Post",
+    props: Schema.Struct({ slug: Schema.String }),
+    model: Schema.Struct({}),
+    message: Schema.Never,
+    queries: { detail: { query: GetDetail, args: ({ props }) => ({ slug: props.slug }) } }
+}).make({
+    init: () => ({}),
+    update: {},
+    head: ({ props, queries }) => {
+        const title = (AsyncResult.isSuccess(queries.detail) && queries.detail.value?.entry.title) || "Blog"
+        return pageHead({
+            title,
+            description: `Read more about "${title}" on my blog. 🚀`,
+            path: `/blog/${props.slug}`,
+            image: title,
+            type: "article"
+        })
+    },
+    view: (h) =>
+        AsyncResult.match(h.queries.detail, {
+            onInitial: () => PostSkeleton(h, back()),
+            onFailure: () => Notice(h, "failed", "This post couldn't be loaded"),
+            onSuccess: ({ value: post }) =>
+                post === null
+                    ? Notice(h, "missing", "Content Not Found")
+                    : h.article.class("space-y-7").children(
+                          BlurFade(h, 1).children(
+                              ShareBar(h, {
+                                  props: {
+                                      back: back().href,
+                                      backLabel: back().label,
+                                      title: post.entry.title,
+                                      path: `/blog/${post.entry.slug}`
+                                  }
+                              })
+                          ),
+                          h.div
+                              .class("space-y-4")
+                              .children(
+                                  BlurFade(h, 3).children(
+                                      h.h1
+                                          .class("text-2xl font-semibold tracking-tight text-balance")
+                                          .children(post.entry.title)
+                                  ),
+                                  BlurFade(h, 4).children(Prose(h, post.blocks))
+                              )
+                      )
+        })
+})

@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@plugin "@tailwindcss/typography";
+
+/* `dark:` follows the mode on the root element, not the OS. */
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+@theme inline {
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+
+    --color-background: hsl(var(--background));
+    --color-foreground: hsl(var(--foreground));
+    --color-card: hsl(var(--card));
+    --color-popover: hsl(var(--popover));
+    --color-primary: hsl(var(--primary));
+    --color-secondary: hsl(var(--secondary));
+    --color-secondary-foreground: hsl(var(--secondary-foreground));
+    --color-muted: hsl(var(--muted));
+    --color-muted-foreground: hsl(var(--muted-foreground));
+    --color-accent: hsl(var(--accent));
+    --color-accent-foreground: hsl(var(--accent-foreground));
+    --color-border: hsl(var(--border));
+    --color-ring: hsl(var(--ring));
+
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+
+    --ease-spring: cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+@theme {
+    --animate-marquee: marquee 32s linear infinite;
+    --animate-blur-fade: blur-fade 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-blur-fade-side: blur-fade-side 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-fade-in: fade-in 0.6s ease-out both;
+    --animate-dock: dock 0.4s ease-in-out backwards;
+
+    @keyframes marquee {
+        to {
+            transform: translateX(calc(-100% - 32px));
+        }
+    }
+    /*
+     * Text starts faint rather than hidden, so it counts as painted from the first frame. Each ends on
+     * `blur(0)`, not `none`: a block that keeps its layer isn't redrawn while the marquee moves (measured:
+     * about 10 dropped frames on Home with it, 80 without).
+     */
+    @keyframes blur-fade {
+        from {
+            transform: translateY(12px);
+            opacity: 0.2;
+            filter: blur(4px);
+        }
+        to {
+            transform: none;
+            opacity: 1;
+            filter: blur(0);
+        }
+    }
+    @keyframes blur-fade-side {
+        from {
+            transform: translateX(-12px);
+            opacity: 0.2;
+            filter: blur(4px);
+        }
+        to {
+            transform: none;
+            opacity: 1;
+            filter: blur(0);
+        }
+    }
+    /* For moving or large content: blurring it would redraw all of it every frame. */
+    @keyframes rise {
+        from {
+            transform: translateY(12px);
+            opacity: 0.2;
+            filter: blur(0px);
+        }
+        to {
+            transform: none;
+            opacity: 1;
+            filter: blur(0);
+        }
+    }
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+        }
+    }
+    /* Reveals from the centre without moving the icons. It ends past the edges, so the shadow isn't cut. */
+    @keyframes dock {
+        from {
+            clip-path: inset(0 50% round 999px);
+            opacity: 0;
+        }
+        to {
+            clip-path: inset(-40px round 999px);
+            opacity: 1;
+        }
+    }
+}
+
+@font-face {
+    font-family: "Geist";
+    src: url("/fonts/Geist-Variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@layer base {
+    * {
+        border-color: hsl(var(--border));
+        /* Not inherited, so it's set on everything that can scroll. */
+        scrollbar-width: thin;
+        scrollbar-color: hsl(var(--foreground) / 0.25) transparent;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-size: 14px;
+        line-height: 1.5;
+        background: hsl(var(--background));
+        color: hsl(var(--foreground));
+    }
+
+    ::selection {
+        background: #000;
+        color: #fff;
+    }
+    [data-mode="dark"] ::selection {
+        background: #fff;
+        color: #000;
+    }
+
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+
+    /* The kit shows popups with the Popover API. Clear the browser's defaults so the classes decide. */
+    [popover] {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        overflow: visible;
+        inset: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+@utility anim {
+    transition: all 300ms ease-in-out;
+}
+
+@utility no-scrollbar {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
