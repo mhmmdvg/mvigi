@@ -18,7 +18,7 @@ export const Post = Html.component({
     props: Schema.Struct({ slug: Schema.String }),
     model: Schema.Struct({}),
     message: Schema.Never,
-    queries: { detail: { query: GetDetail, args: ({ props }) => ({ slug: props.slug }) } }
+    queries: { detail: { query: GetDetail, args: ({ props }) => ({ kind: "Blog" as const, slug: props.slug }) } }
 }).make({
     init: () => ({}),
     update: {},

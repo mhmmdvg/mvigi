@@ -1,10 +1,8 @@
 import type { Html } from "@effect/ui/html"
 import { AsyncResult } from "effect/reactivity"
-import type { ContentError, Entry } from "#domain/content"
+import type { ContentError, Project as ProjectItem } from "#domain/content"
 import { ProjectsSkeleton } from "#ui/skeleton"
 import { AppRoute } from "../routes.ts"
-
-const limit = 3
 
 const links = [
     { label: "GitHub", href: "https://github.com/mhmmdvg" },
@@ -19,7 +17,7 @@ const item = "block w-fit transition-opacity duration-200 group-has-[a:hover]/li
 
 const Label = <M>(h: Html.H<M>, text: string) => h.h2.class("text-muted-foreground").children(text)
 
-const Project = <M>(h: Html.H<M>, project: Entry) => {
+const Project = <M>(h: Html.H<M>, project: ProjectItem) => {
     const text = [
         h.span.class("block").children(project.title),
         h.span.class("block text-muted-foreground").children(project.description)
@@ -34,7 +32,10 @@ const Project = <M>(h: Html.H<M>, project: Entry) => {
 }
 
 /** The newest projects beside where else to find me. */
-export const Highlights = <M>(h: Html.H<M>, projects: AsyncResult.AsyncResult<ReadonlyArray<Entry>, ContentError>) =>
+export const Highlights = <M>(
+    h: Html.H<M>,
+    projects: AsyncResult.AsyncResult<ReadonlyArray<ProjectItem>, ContentError>
+) =>
     h.div.class("grid grid-cols-2 gap-6 max-sm:gap-4").children(
         h.section.class("space-y-1").children(
             Label(h, "Latest projects"),
@@ -45,9 +46,7 @@ export const Highlights = <M>(h: Html.H<M>, projects: AsyncResult.AsyncResult<Re
                 onSuccess: ({ value }) =>
                     h.ul
                         .class("group/list space-y-2")
-                        .children(
-                            value.slice(0, limit).map((project) => h.li.key(project.id).children(Project(h, project)))
-                        )
+                        .children(value.map((project, i) => h.li.key(String(i)).children(Project(h, project))))
             }),
             h.a
                 .class("mt-2 inline-block text-muted-foreground transition-colors hover:text-foreground")

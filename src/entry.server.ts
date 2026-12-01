@@ -1,4 +1,3 @@
-import { Category, Detail, Entry } from "#domain/content"
 import { baseUrl } from "#lib/site"
 import { Content } from "#queries/content"
 import { layerHttp } from "@effect/ui/html/HtmlServerHttp"
@@ -23,31 +22,12 @@ const Pages = layerHttp(App, {
               : 200
 })
 
-const entriesJson = HttpServerResponse.schemaJson(Schema.Array(Entry))
-const detailJson = HttpServerResponse.schemaJson(Schema.NullOr(Detail))
-const categoryParams = HttpRouter.schemaParams(Schema.Struct({ category: Category }))
-const slugParams = HttpRouter.schemaParams(Schema.Struct({ slug: Schema.String }))
 const ogParams = HttpRouter.schemaParams(Schema.Struct({ title: Schema.optional(Schema.String) }))
 
 const escapeXml = (text: string) => text.replace(/[<>&'"]/g, (c) => `&#${c.charCodeAt(0)};`)
 
+// No content API: the browser reads the pages themselves (`lib/pages.ts`).
 const Api = HttpRouter.addAll([
-    HttpRouter.route(
-        "GET",
-        "/api/content",
-        Effect.gen(function* () {
-            const content = yield* Content
-            return yield* entriesJson(yield* content.list((yield* categoryParams).category))
-        })
-    ),
-    HttpRouter.route(
-        "GET",
-        "/api/detail",
-        Effect.gen(function* () {
-            const content = yield* Content
-            return yield* detailJson(yield* content.detail((yield* slugParams).slug))
-        })
-    ),
     HttpRouter.route(
         "GET",
         "/api/og",
@@ -63,7 +43,7 @@ const Api = HttpRouter.addAll([
         "GET",
         "/sitemap.xml",
         Effect.gen(function* () {
-            const posts = yield* (yield* Content).list("Blog")
+            const posts = yield* (yield* Content).posts(null)
             const today = new Date().toISOString().slice(0, 10)
             const urls = [
                 ...posts.map((post) => [`/blog/${post.slug}`, post.date] as const),

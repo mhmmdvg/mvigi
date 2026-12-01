@@ -1,18 +1,38 @@
 import { Schema } from "effect"
 
-export const Category = Schema.Literals(["Blog", "Project", "Career"])
-export type Category = typeof Category.Type
+// Whatever these hold is in the page for anyone to read, so each has only what a page shows.
 
+export const PostItem = Schema.Struct({ title: Schema.String, slug: Schema.String, date: Schema.String })
+export type PostItem = typeof PostItem.Type
+
+export const Project = Schema.Struct({
+    title: Schema.String,
+    description: Schema.String,
+    date: Schema.String,
+    link: Schema.String
+})
+export type Project = typeof Project.Type
+
+export const Job = Schema.Struct({
+    title: Schema.String,
+    description: Schema.String,
+    date: Schema.String,
+    endDate: Schema.NullOr(Schema.String)
+})
+export type Job = typeof Job.Type
+
+/** What a post or a lab says about itself. */
 export const Entry = Schema.Struct({
-    id: Schema.String,
     title: Schema.String,
     description: Schema.String,
     slug: Schema.String,
-    date: Schema.String,
-    endDate: Schema.NullOr(Schema.String),
-    link: Schema.String
+    date: Schema.String
 })
 export type Entry = typeof Entry.Type
+
+/** The kinds of entry that have a page of their own. */
+export const Kind = Schema.Literals(["Blog", "Labs"])
+export type Kind = typeof Kind.Type
 
 /** A piece of text with one look. */
 export const Run = Schema.Struct({

@@ -1,4 +1,4 @@
-import { ListContent } from "#queries/content"
+import { ListProjects } from "#queries/content"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
@@ -11,7 +11,7 @@ export const Projects = Html.component({
     name: "Projects",
     model: Schema.Struct({}),
     message: Schema.Never,
-    queries: { items: { query: ListContent, args: () => ({ category: "Project" as const }) } }
+    queries: { items: { query: ListProjects, args: () => ({ limit: null }) } }
 }).make({
     init: () => ({}),
     update: {},
@@ -28,7 +28,7 @@ export const Projects = Html.component({
                         .children(
                             items.map((item, i) =>
                                 h.div
-                                    .key(item.id)
+                                    .key(String(i))
                                     .children(
                                         BlurFade(h, 2 + i * 1.25, { side: true }).children(
                                             ProjectCard(h, item, { date: true })

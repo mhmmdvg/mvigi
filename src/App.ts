@@ -1,4 +1,4 @@
-import { GetDetail, ListContent } from "#queries/content"
+import { GetDetail, ListJobs, ListPosts, ListProjects } from "#queries/content"
 import { Component, Router, UiSchema } from "@effect/ui"
 import { Html, HtmlHead } from "@effect/ui/html"
 import { Schema } from "effect"
@@ -62,4 +62,4 @@ export const App = Html.component({
         }
     })
     // Provided here rather than by each page, because a prefetch runs before its page exists.
-    .pipe(Component.provide([ListContent.layer, GetDetail.layer]))
+    .pipe(Component.provide([ListPosts.layer, ListProjects.layer, ListJobs.layer, GetDetail.layer]))

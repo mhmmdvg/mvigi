@@ -8,11 +8,11 @@ const run = (text: string, href: string | null = null) => ({
 })
 
 test("an entry with empty Notion properties still maps", () => {
-    expect(toEntry({ id: "1", properties: { title: { title: [] }, Link: { rich_text: [] } } })).toMatchObject({
+    expect(toEntry({ id: "1", properties: { title: { title: [] } } })).toEqual({
         title: "",
-        link: "",
-        date: "",
-        endDate: null
+        description: "",
+        slug: "",
+        date: ""
     })
 })
 

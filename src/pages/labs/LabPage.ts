@@ -27,7 +27,7 @@ export const LabPage = Html.component({
     props: Schema.Struct({ slug: Schema.String }),
     model: Schema.Struct({}),
     message: Schema.Never,
-    queries: { detail: { query: GetDetail, args: ({ props }) => ({ slug: props.slug }) } }
+    queries: { detail: { query: GetDetail, args: ({ props }) => ({ kind: "Labs" as const, slug: props.slug }) } }
 }).make({
     init: () => ({}),
     update: {},

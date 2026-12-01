@@ -1,4 +1,4 @@
-import { ListContent } from "#queries/content"
+import { ListProjects } from "#queries/content"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { pageHead } from "#lib/site"
@@ -27,7 +27,7 @@ export const Home = Html.component({
     name: "Home",
     model: Schema.Struct({}),
     message: Schema.Never,
-    queries: { projects: { query: ListContent, args: () => ({ category: "Project" as const }) } }
+    queries: { projects: { query: ListProjects, args: () => ({ limit: 3 }) } }
 }).make({
     init: () => ({}),
     update: {},
