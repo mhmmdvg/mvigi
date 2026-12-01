@@ -17,7 +17,8 @@
       setTimeout(() => (document.documentElement.dataset.ready = ""), 2000)
     </script>
   </head>
-  <body>
+  <!-- Safari on iOS only has `:active` on pages that listen for touches. -->
+  <body ontouchstart="">
     <div id="app"><!--app-html--></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

@@ -13,8 +13,16 @@ const links = [
 ]
 
 const external = { target: "_blank", rel: "noopener noreferrer" }
-// Pointing at a link dims the others in its list. `w-fit` keeps the empty space beside it from counting.
-const item = "block w-fit transition-opacity duration-200 group-has-[a:hover]/list:not-hover:opacity-40"
+/**
+ * Pointing at a link dims the others in its list. `w-fit` keeps the empty space beside it from counting. A finger
+ * dims them only while it presses: phones keep `:hover` on what was tapped last. `not-hover` can't be used, because
+ * Tailwind has it always match on a touch screen, where it dims the tapped link too.
+ */
+const item = [
+    "block w-fit transition-opacity duration-200",
+    "[@media(hover:hover)]:group-has-[a:hover]/list:[&:not(:hover)]:opacity-40",
+    "[@media(hover:none)]:group-has-[a:active]/list:[&:not(:active)]:opacity-40"
+].join(" ")
 
 const Label = <M>(h: Html.H<M>, text: string) => h.h2.class("text-muted-foreground").children(text)
 
@@ -57,7 +65,9 @@ export const Highlights = <M>(
                 ]
             }),
             h.a
-                .class("mt-2 inline-block text-muted-foreground transition-colors hover:text-foreground")
+                .class(
+                    "mt-2 inline-block text-muted-foreground transition-colors hover:text-foreground active:text-foreground"
+                )
                 .attr("href", AppRoute.Projects.href())
                 .children("All projects →")
         ),
