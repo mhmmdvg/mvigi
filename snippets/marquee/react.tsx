@@ -11,7 +11,7 @@ export function Marquee() {
         <div className="group/marquee relative flex w-full gap-x-4 overflow-hidden p-2">
             <div className="absolute top-0 left-0 z-10 h-full w-8 bg-linear-to-r from-background to-transparent"></div>
             <div className="absolute top-0 right-0 z-10 h-full w-8 bg-linear-to-l from-background to-transparent"></div>
-            {[0, 1, 2, 3, 4, 5].map((copy) => (
+            {[0, 1, 2].map((copy) => (
                 <div
                     key={copy}
                     aria-hidden={copy > 0}

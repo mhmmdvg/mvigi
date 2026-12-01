@@ -1,22 +1,13 @@
 import { expect, test } from "bun:test"
-import { Router } from "@effect/ui"
-import { HtmlServer } from "@effect/ui/html"
-import { Effect, Layer } from "effect"
+import { Effect } from "effect"
 import { cacheControl } from "../scripts/vercel.js"
-import { App } from "./App.ts"
 import { ContentError } from "./domain/content.ts"
 import { Content } from "./queries/content.ts"
-import { AppRoute } from "./routes.ts"
+import { renderPage } from "./test-page.ts"
 
 const keeps = async (url: string, answer: Effect.Effect<any, ContentError>) => {
-    const services = Layer.merge(
-        Router.memory({ routes: AppRoute, url }),
-        Layer.succeed(Content, Content.of({ list: () => answer, detail: () => answer }))
-    )
-    const page = await Effect.runPromise(
-        HtmlServer.renderToHtml(App, Router.props(AppRoute), { budget: "50 millis" }).pipe(Effect.provide(services))
-    )
-    return cacheControl(200, page.html) !== "no-store"
+    const content = Content.of({ posts: () => answer, projects: () => answer, jobs: answer, detail: () => answer })
+    return cacheControl(200, await renderPage(url, content)) !== "no-store"
 }
 
 // The real pages, so a marker that's written differently than it's looked for fails here.

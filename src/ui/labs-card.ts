@@ -7,8 +7,11 @@ import { AppRoute } from "../routes.ts"
 const sizes = {
     regular: "rounded-xl h-auto w-full aspect-[5/4] p-2 sm:aspect-square",
     large: "rounded-xl h-auto w-full aspect-square p-8 sm:col-span-2 sm:aspect-[2/1]",
-    /** A card in a horizontal row, at a fixed height. */
-    row: "aspect-video h-78 p-8 max-md:h-64 max-sm:aspect-3/2 max-sm:h-48 max-sm:p-4 max-sm:pt-10"
+    /**
+     * A card in a horizontal row. Its width is written out, not left to an aspect ratio: Safari may size the
+     * row from what's inside instead, and a marquee is thousands of pixels wide. `contain` keeps that inside.
+     */
+    row: "h-78 w-[555px] p-8 contain-[layout_paint] max-md:h-64 max-md:w-[455px] max-sm:h-48 max-sm:w-72 max-sm:p-4 max-sm:pt-10"
 } as const
 
 export const LabsCard = <M, C extends View.Children<M>>(

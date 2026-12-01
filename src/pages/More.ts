@@ -1,5 +1,5 @@
-import type { ContentError, Entry } from "#domain/content"
-import { ListContent } from "#queries/content"
+import type { ContentError } from "#domain/content"
+import { ListJobs, ListPosts, ListProjects } from "#queries/content"
 import type { View } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
@@ -8,10 +8,12 @@ import { pageHead } from "#lib/site"
 import { BlurFade } from "#ui/blur-fade"
 import { CareerCard, Notice, PostCard, ProjectCard } from "#ui/cards"
 import { SectionTitle } from "#ui/paragraph"
+import { MagneticList } from "#ui/magnetic-list"
 import { CardsSkeleton } from "#ui/skeleton"
+import { Swap } from "#ui/swap"
 import { AppRoute } from "../routes.ts"
 
-const Section = <M>(
+const Section = <M, A extends { readonly title: string; readonly date: string }>(
     h: Html.H<M>,
     options: {
         readonly title: string
@@ -19,44 +21,48 @@ const Section = <M>(
         readonly step: number
         /** How many to expect, for a list that shows them all with their dates. */
         readonly rows?: number
-        readonly items: AsyncResult.AsyncResult<ReadonlyArray<Entry>, ContentError>
-        readonly card: (item: Entry) => View.Input<M>
+        readonly items: AsyncResult.AsyncResult<ReadonlyArray<A>, ContentError>
+        readonly card: (item: A) => View.Input<M>
     }
 ) =>
     h.section.class("flex flex-col space-y-2").children(
         BlurFade(h, options.step).children(SectionTitle(h, options.title, options.href)),
-        AsyncResult.match(options.items, {
-            onInitial: () =>
+        Swap(h, {
+            key: options.title,
+            loading: AsyncResult.isInitial(options.items),
+            skeleton: () =>
                 CardsSkeleton(h, {
                     count: options.rows ?? 3,
                     class: "-translate-y-1.5 space-y-2",
                     date: options.rows !== undefined
                 }),
-            onFailure: () => Notice(h, "failed", "This section couldn't be loaded"),
-            onSuccess: ({ value }) =>
-                h.div
-                    .class("flex flex-col space-y-2")
-                    .children(
-                        value.map((item, i) =>
-                            h.div
-                                .key(item.id)
-                                .children(BlurFade(h, options.step + 1 + i * 1.25).children(options.card(item)))
+            content: [
+                AsyncResult.match(options.items, {
+                    onInitial: () => null,
+                    onFailure: () => Notice(h, "failed", "This section couldn't be loaded"),
+                    onSuccess: ({ value }) =>
+                        MagneticList(
+                            h,
+                            "flex flex-col space-y-2",
+                            value.map((item, i) =>
+                                h.div
+                                    .key(String(i))
+                                    .children(BlurFade(h, options.step + 1 + i * 1.25).children(options.card(item)))
+                            )
                         )
-                    )
+                })
+            ]
         })
     )
-
-const top = (items: AsyncResult.AsyncResult<ReadonlyArray<Entry>, ContentError>) =>
-    AsyncResult.map(items, (entries) => entries.slice(0, 3))
 
 export const More = Html.component({
     name: "More",
     model: Schema.Struct({}),
     message: Schema.Never,
     queries: {
-        posts: { query: ListContent, args: () => ({ category: "Blog" as const }) },
-        projects: { query: ListContent, args: () => ({ category: "Project" as const }) },
-        career: { query: ListContent, args: () => ({ category: "Career" as const }) }
+        posts: { query: ListPosts, args: () => ({ limit: 3 }) },
+        projects: { query: ListProjects, args: () => ({ limit: 3 }) },
+        career: { query: ListJobs, args: () => ({}) }
     }
 }).make({
     init: () => ({}),
@@ -68,14 +74,14 @@ export const More = Html.component({
                 title: "What i wrote?",
                 href: AppRoute.Blog.href(),
                 step: 1,
-                items: top(h.queries.posts),
+                items: h.queries.posts,
                 card: (item) => PostCard(h, item)
             }),
             Section(h, {
                 title: "Last Project",
                 href: AppRoute.Projects.href(),
                 step: 3,
-                items: top(h.queries.projects),
+                items: h.queries.projects,
                 card: (item) => ProjectCard(h, item)
             }),
             Section(h, {

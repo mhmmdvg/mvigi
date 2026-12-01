@@ -17,7 +17,7 @@ const TitleLine = <M>(h: Html.H<M>, width: string) =>
 /** Fades in after a moment, so a page that loads fast never flashes it. */
 const Loading = <M, C extends View.Children<M>>(h: Html.H<M>, className: string, children: C) =>
     h.div
-        .class("animate-[fade-in_0.2s_ease-out_0.15s_both]", className)
+        .class("animate-[fade-in_0.2s_ease-out_0.3s_both]", className)
         // `data-incomplete` keeps Vercel from caching a page that still shows this.
         .attrs({ role: "status", "aria-label": "Loading", "data-incomplete": "true" })
         .children(children)

@@ -1,18 +1,18 @@
-import { Content } from "#queries/content"
+import { fetchPage, layerPages } from "#lib/pages"
 import { Router } from "@effect/ui"
 import { BrowserRouter, HtmlHydrate } from "@effect/ui/html"
-import { Effect, Layer } from "effect"
-import { FetchHttpClient } from "effect/http"
+import { Effect } from "effect"
 import { App } from "./App.ts"
 import { AppRoute } from "./routes.ts"
 
 const state = JSON.parse(document.getElementById("state")!.textContent!)
 
-const Main = HtmlHydrate.hydrate(App, Router.props(AppRoute), document.getElementById("app")!, state).pipe(
-    Layer.provide([
-        BrowserRouter.layer({ routes: AppRoute }),
-        Content.layerHttp.pipe(Layer.provide(FetchHttpClient.layer))
-    ])
-)
+const main = Effect.gen(function* () {
+    const root = yield* HtmlHydrate.hydrateEffect(App, Router.props(AppRoute), document.getElementById("app")!, state)
+    yield* root.adopted
+    // After the next paint, so the transition's first frame isn't the one hydration took.
+    requestAnimationFrame(() => requestAnimationFrame(() => (document.documentElement.dataset.ready = "")))
+    return yield* Effect.never
+}).pipe(Effect.scoped, Effect.provide([BrowserRouter.layer({ routes: AppRoute }), layerPages(fetchPage)]))
 
-Layer.launch(Main).pipe(Effect.runFork)
+Effect.runFork(main)

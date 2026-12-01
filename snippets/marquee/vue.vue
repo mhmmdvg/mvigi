@@ -13,7 +13,7 @@ const items = [
         <div class="absolute top-0 left-0 z-10 h-full w-8 bg-linear-to-r from-background to-transparent"></div>
         <div class="absolute top-0 right-0 z-10 h-full w-8 bg-linear-to-l from-background to-transparent"></div>
         <div
-                v-for="copy in 6"
+                v-for="copy in 3"
                 :key="copy"
                 :aria-hidden="copy > 1"
                 class="flex shrink-0 animate-marquee justify-around gap-4 group-hover/marquee:[animation-play-state:paused]"
