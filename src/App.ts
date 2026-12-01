@@ -42,6 +42,8 @@ export const App = Html.component({
         view: (h, { route }) => {
             const key = AppRoute.printPath(route)
             return h.div.class("relative flex flex-col items-center justify-center overflow-x-clip").children(
+                // Safari 26 ignores `theme-color`. It colours its bar from a solid element fixed to the top.
+                h.div.class("pointer-events-none fixed inset-x-0 top-0 z-50 h-1.5 bg-background"),
                 h.div.class(
                     "pointer-events-none fixed top-0 left-0 z-50 h-8 w-full bg-linear-to-b from-background to-transparent md:h-10 lg:h-12"
                 ),
