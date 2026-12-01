@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- The browser's own bar, kept in step with the theme here and in dock.ts: the two values of --background. -->
+    <meta name="theme-color" content="#ffffff" />
     <link rel="stylesheet" href="/src/styles/tailwind.css" />
     <script>
       // Before first paint, so a dark page doesn't flash white. Same key next-themes used.
@@ -11,6 +13,7 @@
         const theme = localStorage.getItem("theme")
         const dark = theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
         document.documentElement.dataset.mode = dark ? "dark" : "light"
+        if (dark) document.querySelector("meta[name=theme-color]").content = "#09090b"
       } catch {}
       // Page transitions wait for the app (see tailwind.css), but never long: a page must show without it.
       document.documentElement.dataset.js = ""
