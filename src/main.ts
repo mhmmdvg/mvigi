@@ -10,8 +10,14 @@ const state = JSON.parse(document.getElementById("state")!.textContent!)
 const main = Effect.gen(function* () {
     const root = yield* HtmlHydrate.hydrateEffect(App, Router.props(AppRoute), document.getElementById("app")!, state)
     yield* root.adopted
-    // After the next paint, so the transition's first frame isn't the one hydration took.
-    requestAnimationFrame(() => requestAnimationFrame(() => (document.documentElement.dataset.ready = "")))
+    // Three frames on: the browser is still catching up with hydration in the second, and a transition that starts
+    // there drops its first frames (measured: 5 on Home, 2 from the third).
+    const start = (frames: number) =>
+        requestAnimationFrame(() => {
+            if (frames > 1) start(frames - 1)
+            else document.documentElement.dataset.ready = ""
+        })
+    start(3)
     return yield* Effect.never
 }).pipe(Effect.scoped, Effect.provide([BrowserRouter.layer({ routes: AppRoute }), layerPages(fetchPage)]))
 
