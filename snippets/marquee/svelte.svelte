@@ -11,7 +11,7 @@
 <div class="group/marquee relative flex w-full gap-x-4 overflow-hidden p-2">
     <div class="absolute top-0 left-0 z-10 h-full w-8 bg-linear-to-r from-background to-transparent"></div>
     <div class="absolute top-0 right-0 z-10 h-full w-8 bg-linear-to-l from-background to-transparent"></div>
-    {#each [0, 1, 2, 3, 4, 5] as copy (copy)}
+    {#each [0, 1, 2] as copy (copy)}
         <div
             aria-hidden={copy > 0}
             class="flex shrink-0 animate-marquee justify-around gap-4 group-hover/marquee:[animation-play-state:paused]"

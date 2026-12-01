@@ -12,7 +12,7 @@ export const MarqueeLab = <M>(h: Html.H<M>) =>
     h.div.class("group/marquee relative flex w-full gap-x-4 overflow-hidden p-2").children(
         h.div.class("absolute top-0 left-0 z-10 h-full w-8 bg-linear-to-r from-background to-transparent"),
         h.div.class("absolute top-0 right-0 z-10 h-full w-8 bg-linear-to-l from-background to-transparent"),
-        [0, 1, 2, 3, 4, 5].map((copy) =>
+        [0, 1, 2].map((copy) =>
             h.div
                 .key(String(copy))
                 .attr("aria-hidden", copy > 0 ? "true" : "false")

@@ -173,3 +173,32 @@
         display: none;
     }
 }
+
+/*
+ * iOS only. A block that keeps a filter is drawn into one bitmap there, and the labs row's may be too big for a phone:
+ * it came out blank on an iPhone 13. The fades keep their movement and end on nothing. They have names of their own,
+ * because Tailwind puts its keyframes last, where they'd win over these.
+ */
+@keyframes ios-rise {
+    from {
+        transform: translateY(12px);
+        opacity: 0.2;
+    }
+}
+
+@keyframes ios-side {
+    from {
+        transform: translateX(-12px);
+        opacity: 0.2;
+    }
+}
+
+@supports (-webkit-touch-callout: none) {
+    .animate-blur-fade,
+    .animate-rise {
+        animation-name: ios-rise;
+    }
+    .animate-blur-fade-side {
+        animation-name: ios-side;
+    }
+}
