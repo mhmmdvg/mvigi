@@ -12,6 +12,9 @@
         const dark = theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
         document.documentElement.dataset.mode = dark ? "dark" : "light"
       } catch {}
+      // Page transitions wait for the app (see tailwind.css), but never long: a page must show without it.
+      document.documentElement.dataset.js = ""
+      setTimeout(() => (document.documentElement.dataset.ready = ""), 2000)
     </script>
   </head>
   <body>

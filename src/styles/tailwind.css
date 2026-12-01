@@ -31,9 +31,9 @@
 
 @theme {
     --animate-marquee: marquee 32s linear infinite;
-    --animate-blur-fade: blur-fade 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    --animate-blur-fade-side: blur-fade-side 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-blur-fade: blur-fade 0.4s ease-out both;
+    --animate-blur-fade-side: blur-fade-side 0.4s ease-out both;
+    --animate-rise: rise 0.4s ease-out both;
     --animate-fade-in: fade-in 0.6s ease-out both;
     --animate-dock: dock 0.4s ease-in-out backwards;
 
@@ -43,15 +43,15 @@
         }
     }
     /*
-     * Text starts faint rather than hidden, so it counts as painted from the first frame. Each ends on
-     * `blur(0)`, not `none`: a block that keeps its layer isn't redrawn while the marquee moves (measured:
-     * about 10 dropped frames on Home with it, 80 without).
+     * The site's original transition: 12px in 0.4s, from nothing and blurred. Each ends on `blur(0)`, not `none`: a
+     * block that keeps its layer isn't redrawn while the marquee moves (measured: about 10 dropped frames on Home
+     * with it, 80 without).
      */
     @keyframes blur-fade {
         from {
             transform: translateY(12px);
-            opacity: 0.2;
-            filter: blur(4px);
+            opacity: 0;
+            filter: blur(6px);
         }
         to {
             transform: none;
@@ -62,8 +62,8 @@
     @keyframes blur-fade-side {
         from {
             transform: translateX(-12px);
-            opacity: 0.2;
-            filter: blur(4px);
+            opacity: 0;
+            filter: blur(6px);
         }
         to {
             transform: none;
@@ -75,7 +75,7 @@
     @keyframes rise {
         from {
             transform: translateY(12px);
-            opacity: 0.2;
+            opacity: 0;
             filter: blur(0px);
         }
         to {
@@ -175,30 +175,67 @@
 }
 
 /*
- * iOS only. A block that keeps a filter is drawn into one bitmap there, and the labs row's may be too big for a phone:
- * it came out blank on an iPhone 13. The fades keep their movement and end on nothing. They have names of their own,
- * because Tailwind puts its keyframes last, where they'd win over these.
+ * Once the app is running. Started earlier, the beginning is lost while the browser is busy with its JavaScript. The
+ * script in index.html sets `data-js`, and `data-ready` itself if the app is late: without either, nothing waits.
  */
+html[data-js]:not([data-ready]) :is(.animate-blur-fade, .animate-blur-fade-side, .animate-rise, .animate-dock) {
+    animation-play-state: paused;
+}
+
+/*
+ * iOS only. A block that keeps a filter is drawn into one bitmap there, and the labs row's may be too big for a phone:
+ * it came out blank on an iPhone 13. Text keeps its blur while it moves and drops it at the end, and a heavy block
+ * never has one. They have names of their own, because Tailwind puts its keyframes last, where they'd win over these.
+ */
+@keyframes ios-blur-fade {
+    from {
+        transform: translateY(12px);
+        opacity: 0;
+        filter: blur(6px);
+    }
+    to {
+        transform: none;
+        opacity: 1;
+        filter: none;
+    }
+}
+@keyframes ios-blur-fade-side {
+    from {
+        transform: translateX(-12px);
+        opacity: 0;
+        filter: blur(6px);
+    }
+    to {
+        transform: none;
+        opacity: 1;
+        filter: none;
+    }
+}
 @keyframes ios-rise {
     from {
         transform: translateY(12px);
-        opacity: 0.2;
+        opacity: 0;
     }
-}
-
-@keyframes ios-side {
-    from {
-        transform: translateX(-12px);
-        opacity: 0.2;
+    to {
+        transform: none;
+        opacity: 1;
     }
 }
 
 @supports (-webkit-touch-callout: none) {
+    /* Not `both`: a kept end state leaves `blur(0px)` behind, which still counts as a filter. */
     .animate-blur-fade,
+    .animate-blur-fade-side,
     .animate-rise {
-        animation-name: ios-rise;
+        animation-fill-mode: backwards;
+    }
+    .animate-blur-fade {
+        animation-name: ios-blur-fade;
     }
     .animate-blur-fade-side {
-        animation-name: ios-side;
+        animation-name: ios-blur-fade-side;
+    }
+    .animate-rise {
+        animation-name: ios-rise;
     }
 }
