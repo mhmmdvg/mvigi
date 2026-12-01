@@ -5,6 +5,7 @@ import { AsyncResult } from "effect/reactivity"
 import { pageHead } from "#lib/site"
 import { BlurFade } from "#ui/blur-fade"
 import { Notice, PostRow } from "#ui/cards"
+import { MagneticList } from "#ui/magnetic-list"
 import { PostRowsSkeleton } from "#ui/skeleton"
 import { Swap } from "#ui/swap"
 
@@ -35,17 +36,15 @@ export const Blog = Html.component({
                         onInitial: () => null,
                         onFailure: () => Notice(h, "failed", "This page couldn't be loaded"),
                         onSuccess: ({ value: items }) =>
-                            h.div
-                                .class("flex flex-col")
-                                .children(
-                                    items.map((item, i) =>
-                                        h.div
-                                            .key(String(i))
-                                            .children(
-                                                BlurFade(h, 4 + i * 1.25, { side: true }).children(PostRow(h, item))
-                                            )
-                                    )
+                            MagneticList(
+                                h,
+                                "flex flex-col",
+                                items.map((item, i) =>
+                                    h.div
+                                        .key(String(i))
+                                        .children(BlurFade(h, 4 + i * 1.25, { side: true }).children(PostRow(h, item)))
                                 )
+                            )
                     })
                 ]
             })

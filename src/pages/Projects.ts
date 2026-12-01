@@ -5,6 +5,7 @@ import { AsyncResult } from "effect/reactivity"
 import { pageHead } from "#lib/site"
 import { BlurFade } from "#ui/blur-fade"
 import { Notice, ProjectCard } from "#ui/cards"
+import { MagneticList } from "#ui/magnetic-list"
 import { CardsSkeleton } from "#ui/skeleton"
 import { Swap } from "#ui/swap"
 
@@ -29,19 +30,19 @@ export const Projects = Html.component({
                         onInitial: () => null,
                         onFailure: () => Notice(h, "failed", "This page couldn't be loaded"),
                         onSuccess: ({ value: items }) =>
-                            h.div
-                                .class("flex flex-col space-y-3")
-                                .children(
-                                    items.map((item, i) =>
-                                        h.div
-                                            .key(String(i))
-                                            .children(
-                                                BlurFade(h, 2 + i * 1.25, { side: true }).children(
-                                                    ProjectCard(h, item, { date: true })
-                                                )
+                            MagneticList(
+                                h,
+                                "flex flex-col space-y-3",
+                                items.map((item, i) =>
+                                    h.div
+                                        .key(String(i))
+                                        .children(
+                                            BlurFade(h, 2 + i * 1.25, { side: true }).children(
+                                                ProjectCard(h, item, { date: true })
                                             )
-                                    )
+                                        )
                                 )
+                            )
                     })
                 ]
             })

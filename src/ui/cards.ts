@@ -3,26 +3,26 @@ import type { Job, PostItem, Project } from "#domain/content"
 import { formatDate, formatMonth } from "#lib/format"
 import { AppRoute } from "../routes.ts"
 
-const card = "flex rounded-md bg-popover p-2 mix-blend-difference"
-const hover = "anim hover:cursor-pointer hover:bg-primary/10"
+// No background of its own: the pill of `MagneticList` shows through from behind.
+const card = "flex rounded-md p-2"
 const muted = "text-sm text-muted-foreground"
 
 export const PostCard = <M>(h: Html.H<M>, post: PostItem) =>
     h.a
-        .class(card, hover, "flex-col")
+        .class(card, "flex-col")
         .attr("href", AppRoute.Post.href({ params: { slug: post.slug } }))
         .children(h.h3(post.title), post.date !== "" && h.p.class(muted).children(formatDate(post.date)))
 
 /** A post as one row of the blog's list. */
 export const PostRow = <M>(h: Html.H<M>, post: PostItem) =>
     h.a
-        .class(card, hover, "w-full flex-row items-center justify-between py-3.5")
+        .class(card, "w-full flex-row items-center justify-between py-3.5")
         .attr("href", AppRoute.Post.href({ params: { slug: post.slug } }))
         .children(h.h2(post.title), h.p.class(muted).children(formatDate(post.date)))
 
 export const ProjectCard = <M>(h: Html.H<M>, project: Project, options: { readonly date?: boolean } = {}) =>
     h.a
-        .class(card, hover, "w-full flex-row items-center justify-between")
+        .class(card, "w-full flex-row items-center justify-between")
         .attrs({ href: project.link, target: "_blank", rel: "noopener noreferrer", "aria-label": project.title })
         .children(
             h.div.class("flex flex-col").children(h.h3(project.title), h.p.class(muted).children(project.description)),

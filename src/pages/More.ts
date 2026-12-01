@@ -8,6 +8,7 @@ import { pageHead } from "#lib/site"
 import { BlurFade } from "#ui/blur-fade"
 import { CareerCard, Notice, PostCard, ProjectCard } from "#ui/cards"
 import { SectionTitle } from "#ui/paragraph"
+import { MagneticList } from "#ui/magnetic-list"
 import { CardsSkeleton } from "#ui/skeleton"
 import { Swap } from "#ui/swap"
 import { AppRoute } from "../routes.ts"
@@ -40,15 +41,15 @@ const Section = <M, A extends { readonly title: string; readonly date: string }>
                     onInitial: () => null,
                     onFailure: () => Notice(h, "failed", "This section couldn't be loaded"),
                     onSuccess: ({ value }) =>
-                        h.div
-                            .class("flex flex-col space-y-2")
-                            .children(
-                                value.map((item, i) =>
-                                    h.div
-                                        .key(String(i))
-                                        .children(BlurFade(h, options.step + 1 + i * 1.25).children(options.card(item)))
-                                )
+                        MagneticList(
+                            h,
+                            "flex flex-col space-y-2",
+                            value.map((item, i) =>
+                                h.div
+                                    .key(String(i))
+                                    .children(BlurFade(h, options.step + 1 + i * 1.25).children(options.card(item)))
                             )
+                        )
                 })
             ]
         })
