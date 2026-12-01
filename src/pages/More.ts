@@ -9,6 +9,7 @@ import { BlurFade } from "#ui/blur-fade"
 import { CareerCard, Notice, PostCard, ProjectCard } from "#ui/cards"
 import { SectionTitle } from "#ui/paragraph"
 import { CardsSkeleton } from "#ui/skeleton"
+import { Swap } from "#ui/swap"
 import { AppRoute } from "../routes.ts"
 
 const Section = <M, A extends { readonly title: string; readonly date: string }>(
@@ -25,24 +26,31 @@ const Section = <M, A extends { readonly title: string; readonly date: string }>
 ) =>
     h.section.class("flex flex-col space-y-2").children(
         BlurFade(h, options.step).children(SectionTitle(h, options.title, options.href)),
-        AsyncResult.match(options.items, {
-            onInitial: () =>
+        Swap(h, {
+            key: options.title,
+            loading: AsyncResult.isInitial(options.items),
+            skeleton: () =>
                 CardsSkeleton(h, {
                     count: options.rows ?? 3,
                     class: "-translate-y-1.5 space-y-2",
                     date: options.rows !== undefined
                 }),
-            onFailure: () => Notice(h, "failed", "This section couldn't be loaded"),
-            onSuccess: ({ value }) =>
-                h.div
-                    .class("flex flex-col space-y-2")
-                    .children(
-                        value.map((item, i) =>
-                            h.div
-                                .key(String(i))
-                                .children(BlurFade(h, options.step + 1 + i * 1.25).children(options.card(item)))
-                        )
-                    )
+            content: [
+                AsyncResult.match(options.items, {
+                    onInitial: () => null,
+                    onFailure: () => Notice(h, "failed", "This section couldn't be loaded"),
+                    onSuccess: ({ value }) =>
+                        h.div
+                            .class("flex flex-col space-y-2")
+                            .children(
+                                value.map((item, i) =>
+                                    h.div
+                                        .key(String(i))
+                                        .children(BlurFade(h, options.step + 1 + i * 1.25).children(options.card(item)))
+                                )
+                            )
+                })
+            ]
         })
     )
 

@@ -6,6 +6,7 @@ import { pageHead } from "#lib/site"
 import { BlurFade } from "#ui/blur-fade"
 import { Notice, PostRow } from "#ui/cards"
 import { PostRowsSkeleton } from "#ui/skeleton"
+import { Swap } from "#ui/swap"
 
 export const Blog = Html.component({
     name: "Blog",
@@ -25,19 +26,28 @@ export const Blog = Html.component({
     view: (h) =>
         h.section.class("flex flex-col space-y-3").children(
             BlurFade(h, 1).children(h.h1.class("px-2 text-muted-foreground").children("My Blog")),
-            AsyncResult.match(h.queries.items, {
-                onInitial: () => PostRowsSkeleton(h),
-                onFailure: () => Notice(h, "failed", "This page couldn't be loaded"),
-                onSuccess: ({ value: items }) =>
-                    h.div
-                        .class("flex flex-col")
-                        .children(
-                            items.map((item, i) =>
-                                h.div
-                                    .key(String(i))
-                                    .children(BlurFade(h, 4 + i * 1.25, { side: true }).children(PostRow(h, item)))
-                            )
-                        )
+            Swap(h, {
+                key: "posts",
+                loading: AsyncResult.isInitial(h.queries.items),
+                skeleton: () => PostRowsSkeleton(h),
+                content: [
+                    AsyncResult.match(h.queries.items, {
+                        onInitial: () => null,
+                        onFailure: () => Notice(h, "failed", "This page couldn't be loaded"),
+                        onSuccess: ({ value: items }) =>
+                            h.div
+                                .class("flex flex-col")
+                                .children(
+                                    items.map((item, i) =>
+                                        h.div
+                                            .key(String(i))
+                                            .children(
+                                                BlurFade(h, 4 + i * 1.25, { side: true }).children(PostRow(h, item))
+                                            )
+                                    )
+                                )
+                    })
+                ]
             })
         )
 })

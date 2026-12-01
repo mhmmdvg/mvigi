@@ -34,6 +34,7 @@
     --animate-blur-fade: blur-fade 0.4s ease-out both;
     --animate-blur-fade-side: blur-fade-side 0.4s ease-out both;
     --animate-rise: rise 0.4s ease-out both;
+    --animate-leave: leave 0.25s ease-out both;
     --animate-fade-in: fade-in 0.6s ease-out both;
     --animate-dock: dock 0.4s ease-in-out backwards;
 
@@ -82,6 +83,11 @@
             transform: none;
             opacity: 1;
             filter: blur(0);
+        }
+    }
+    @keyframes leave {
+        to {
+            opacity: 0;
         }
     }
     @keyframes fade-in {
@@ -180,6 +186,31 @@
  */
 html[data-js]:not([data-ready]) :is(.animate-blur-fade, .animate-blur-fade-side, .animate-rise, .animate-dock) {
     animation-play-state: paused;
+}
+
+/*
+ * Content taking over from a skeleton that was seen (`swap.ts`). It fades in where the skeleton was, all at once. Both
+ * animations are opacity alone, and the skeleton's starts with it, so the screen is never empty between them.
+ */
+@keyframes settle {
+    from {
+        opacity: 0;
+    }
+}
+
+.settle {
+    animation: settle 0.25s ease-out backwards;
+}
+
+.settle :is(.animate-blur-fade, .animate-blur-fade-side, .animate-rise) {
+    animation: none;
+}
+
+/* Keeps the layer a moving demo needs (see `blur-fade`). Not on iOS, where that layer is the problem. */
+@supports not (-webkit-touch-callout: none) {
+    .settle .animate-rise {
+        filter: blur(0);
+    }
 }
 
 /*

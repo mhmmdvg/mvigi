@@ -2,6 +2,7 @@ import type { Html } from "@effect/ui/html"
 import { AsyncResult } from "effect/reactivity"
 import type { ContentError, Project as ProjectItem } from "#domain/content"
 import { ProjectsSkeleton } from "#ui/skeleton"
+import { Swap } from "#ui/swap"
 import { AppRoute } from "../routes.ts"
 
 const links = [
@@ -39,14 +40,21 @@ export const Highlights = <M>(
     h.div.class("grid grid-cols-2 gap-6 max-sm:gap-4").children(
         h.section.class("space-y-1").children(
             Label(h, "Latest projects"),
-            AsyncResult.match(projects, {
-                onInitial: () => ProjectsSkeleton(h),
-                // The rest of the page doesn't depend on Notion, so it stays up without it.
-                onFailure: () => h.span.attrs({ hidden: "", "data-incomplete": "true" }),
-                onSuccess: ({ value }) =>
-                    h.ul
-                        .class("group/list space-y-2")
-                        .children(value.map((project, i) => h.li.key(String(i)).children(Project(h, project))))
+            Swap(h, {
+                key: "projects",
+                loading: AsyncResult.isInitial(projects),
+                skeleton: () => ProjectsSkeleton(h),
+                content: [
+                    AsyncResult.match(projects, {
+                        onInitial: () => null,
+                        // The rest of the page doesn't depend on Notion, so it stays up without it.
+                        onFailure: () => h.span.attrs({ hidden: "", "data-incomplete": "true" }),
+                        onSuccess: ({ value }) =>
+                            h.ul
+                                .class("group/list space-y-2")
+                                .children(value.map((project, i) => h.li.key(String(i)).children(Project(h, project))))
+                    })
+                ]
             }),
             h.a
                 .class("mt-2 inline-block text-muted-foreground transition-colors hover:text-foreground")

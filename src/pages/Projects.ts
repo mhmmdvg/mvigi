@@ -6,6 +6,7 @@ import { pageHead } from "#lib/site"
 import { BlurFade } from "#ui/blur-fade"
 import { Notice, ProjectCard } from "#ui/cards"
 import { CardsSkeleton } from "#ui/skeleton"
+import { Swap } from "#ui/swap"
 
 export const Projects = Html.component({
     name: "Projects",
@@ -19,23 +20,30 @@ export const Projects = Html.component({
     view: (h) =>
         h.section.class("flex flex-col space-y-3").children(
             BlurFade(h, 1).children(h.h1.class("px-2 font-medium").children("My Project")),
-            AsyncResult.match(h.queries.items, {
-                onInitial: () => CardsSkeleton(h, { count: 8, class: "translate-x-1.5 space-y-3", date: true }),
-                onFailure: () => Notice(h, "failed", "This page couldn't be loaded"),
-                onSuccess: ({ value: items }) =>
-                    h.div
-                        .class("flex flex-col space-y-3")
-                        .children(
-                            items.map((item, i) =>
-                                h.div
-                                    .key(String(i))
-                                    .children(
-                                        BlurFade(h, 2 + i * 1.25, { side: true }).children(
-                                            ProjectCard(h, item, { date: true })
-                                        )
+            Swap(h, {
+                key: "projects",
+                loading: AsyncResult.isInitial(h.queries.items),
+                skeleton: () => CardsSkeleton(h, { count: 8, class: "translate-x-1.5 space-y-3", date: true }),
+                content: [
+                    AsyncResult.match(h.queries.items, {
+                        onInitial: () => null,
+                        onFailure: () => Notice(h, "failed", "This page couldn't be loaded"),
+                        onSuccess: ({ value: items }) =>
+                            h.div
+                                .class("flex flex-col space-y-3")
+                                .children(
+                                    items.map((item, i) =>
+                                        h.div
+                                            .key(String(i))
+                                            .children(
+                                                BlurFade(h, 2 + i * 1.25, { side: true }).children(
+                                                    ProjectCard(h, item, { date: true })
+                                                )
+                                            )
                                     )
-                            )
-                        )
+                                )
+                    })
+                ]
             })
         )
 })

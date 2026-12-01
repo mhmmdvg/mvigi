@@ -7,6 +7,7 @@ import { BlurFade } from "#ui/blur-fade"
 import { Notice } from "#ui/cards"
 import { Prose } from "#ui/prose"
 import { PostSkeleton } from "#ui/skeleton"
+import { Swap } from "#ui/swap"
 import { ShareBar } from "#ui/share-bar"
 import { AppRoute } from "../../routes.ts"
 
@@ -33,33 +34,40 @@ export const Post = Html.component({
         })
     },
     view: (h) =>
-        AsyncResult.match(h.queries.detail, {
-            onInitial: () => PostSkeleton(h, back()),
-            onFailure: () => Notice(h, "failed", "This post couldn't be loaded"),
-            onSuccess: ({ value: post }) =>
-                post === null
-                    ? Notice(h, "missing", "Content Not Found")
-                    : h.article.class("space-y-7").children(
-                          BlurFade(h, 1).children(
-                              ShareBar(h, {
-                                  props: {
-                                      back: back().href,
-                                      backLabel: back().label,
-                                      title: post.entry.title,
-                                      path: `/blog/${post.entry.slug}`
-                                  }
-                              })
-                          ),
-                          h.div
-                              .class("space-y-4")
-                              .children(
-                                  BlurFade(h, 3).children(
-                                      h.h1
-                                          .class("text-2xl font-semibold tracking-tight text-balance")
-                                          .children(post.entry.title)
+        Swap(h, {
+            key: "post",
+            loading: AsyncResult.isInitial(h.queries.detail),
+            skeleton: () => PostSkeleton(h, back()),
+            content: [
+                AsyncResult.match(h.queries.detail, {
+                    onInitial: () => null,
+                    onFailure: () => Notice(h, "failed", "This post couldn't be loaded"),
+                    onSuccess: ({ value: post }) =>
+                        post === null
+                            ? Notice(h, "missing", "Content Not Found")
+                            : h.article.class("space-y-7").children(
+                                  BlurFade(h, 1).children(
+                                      ShareBar(h, {
+                                          props: {
+                                              back: back().href,
+                                              backLabel: back().label,
+                                              title: post.entry.title,
+                                              path: `/blog/${post.entry.slug}`
+                                          }
+                                      })
                                   ),
-                                  BlurFade(h, 4).children(Prose(h, post.blocks))
+                                  h.div
+                                      .class("space-y-4")
+                                      .children(
+                                          BlurFade(h, 3).children(
+                                              h.h1
+                                                  .class("text-2xl font-semibold tracking-tight text-balance")
+                                                  .children(post.entry.title)
+                                          ),
+                                          BlurFade(h, 4).children(Prose(h, post.blocks))
+                                      )
                               )
-                      )
+                })
+            ]
         })
 })
