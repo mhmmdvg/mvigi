@@ -11,6 +11,9 @@ const ToggleTheme = Command.make("ToggleTheme", {}, () =>
     Effect.sync(() => {
         const mode = document.documentElement.dataset.mode === "dark" ? "light" : "dark"
         document.documentElement.dataset.mode = mode
+        document
+            .querySelector("meta[name=theme-color]")
+            ?.setAttribute("content", mode === "dark" ? "#09090b" : "#ffffff")
         try {
             localStorage.setItem("theme", mode)
         } catch {

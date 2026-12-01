@@ -124,6 +124,7 @@
     }
 
     html {
+        background: hsl(var(--background));
         scroll-behavior: smooth;
     }
 
