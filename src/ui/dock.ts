@@ -41,7 +41,7 @@ const item =
 
 export const Dock = Html.component({
     name: "Dock",
-    props: Schema.Struct({ path: Schema.String }),
+    props: Schema.Struct({ path: Schema.String, hidden: Schema.Boolean }),
     model: Schema.Struct({}),
     message: DockMessage
 }).make({
@@ -49,43 +49,53 @@ export const Dock = Html.component({
     update: { ClickedTheme: ($) => $.run(ToggleTheme.make({})) },
     view: (h) => {
         const active = links.findIndex((link) => link.href() === h.props.path)
-        return h.nav
+        const hidden = h.props.hidden
+        // Stays mounted so it can slide away and back. The wrapper moves; the nav keeps its first-load reveal.
+        return h.div
             .class(
-                "fixed inset-x-0 bottom-6 z-50 mx-auto w-[168px] animate-dock rounded-full bg-popover p-1 shadow-[0px_0px_25px_rgba(142,140,152,0.2),0px_0px_0px_1px_rgba(219,216,224,0.2)] dark:shadow-[0px_0px_30px_rgba(111,109,120,0.1),0px_0px_0px_1px_rgba(60,57,63,0.4)]"
+                "fixed inset-x-0 bottom-6 z-50 mx-auto w-[168px] transition-[translate,scale,opacity,filter] duration-500 ease-spring motion-reduce:transition-none",
+                hidden && "pointer-events-none translate-y-[calc(100%+24px)] scale-90 opacity-0 blur-[4px]"
             )
-            .attr("aria-label", "Main")
+            .attrs({ inert: hidden ? "" : undefined, "aria-hidden": hidden ? "true" : undefined })
             .children(
-                h.ul.class("relative flex items-center").children(
-                    active >= 0 &&
-                        h.li
-                            .key("pill")
-                            .class(
-                                "pointer-events-none absolute inset-y-0 z-[99] w-10 rounded-full bg-primary/40 mix-blend-difference transition-transform duration-600 ease-spring dark:bg-primary/10"
-                            )
-                            .attr("aria-hidden", "true")
-                            .style({ transform: `translateX(${active * 40}px)` }),
-                    links.map((link, index) =>
-                        h.li.key(link.label).children(
-                            h.a
-                                .class(item, index === active ? "text-foreground" : "text-muted-foreground")
-                                .attrs({
-                                    href: link.href(),
-                                    "aria-label": link.label,
-                                    "aria-current": index === active ? "page" : undefined
-                                })
-                                .children(link.icon(h, "size-full"), Label(h, link.label))
+                h.nav
+                    .class(
+                        "animate-dock rounded-full bg-popover p-1 shadow-[0px_0px_25px_rgba(142,140,152,0.2),0px_0px_0px_1px_rgba(219,216,224,0.2)] dark:shadow-[0px_0px_30px_rgba(111,109,120,0.1),0px_0px_0px_1px_rgba(60,57,63,0.4)]"
+                    )
+                    .attr("aria-label", "Main")
+                    .children(
+                        h.ul.class("relative flex items-center").children(
+                            active >= 0 &&
+                                h.li
+                                    .key("pill")
+                                    .class(
+                                        "pointer-events-none absolute inset-y-0 z-[99] w-10 rounded-full bg-primary/40 mix-blend-difference transition-transform duration-600 ease-spring dark:bg-primary/10"
+                                    )
+                                    .attr("aria-hidden", "true")
+                                    .style({ transform: `translateX(${active * 40}px)` }),
+                            links.map((link, index) =>
+                                h.li.key(link.label).children(
+                                    h.a
+                                        .class(item, index === active ? "text-foreground" : "text-muted-foreground")
+                                        .attrs({
+                                            href: link.href(),
+                                            "aria-label": link.label,
+                                            "aria-current": index === active ? "page" : undefined
+                                        })
+                                        .children(link.icon(h, "size-full"), Label(h, link.label))
+                                )
+                            ),
+                            h.li
+                                .key("theme")
+                                .children(
+                                    h.button
+                                        .class(item, "text-primary")
+                                        .attr("aria-label", "Change theme button")
+                                        .on("click", DockMessage.ClickedTheme())
+                                        .children(SquareIcon(h, "size-full fill-foreground"), Label(h, "Theme"))
+                                )
                         )
-                    ),
-                    h.li
-                        .key("theme")
-                        .children(
-                            h.button
-                                .class(item, "text-primary")
-                                .attr("aria-label", "Change theme button")
-                                .on("click", DockMessage.ClickedTheme())
-                                .children(SquareIcon(h, "size-full fill-foreground"), Label(h, "Theme"))
-                        )
-                )
+                    )
             )
     }
 })

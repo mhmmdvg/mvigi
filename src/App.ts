@@ -59,7 +59,10 @@ export const App = Html.component({
                         NotFound: () => Notice(h, "missing", "This page could not be found.")
                     })
                 ),
-                Dock(h, { props: { path: key } })
+                // Sub-pages have their own way back, so the dock shows only on the main pages.
+                Dock(h, {
+                    props: { path: key, hidden: ["Lab", "Blog", "Post", "Projects"].includes(route._tag) }
+                })
             )
         }
     })

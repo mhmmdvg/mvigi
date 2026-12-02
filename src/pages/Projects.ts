@@ -4,7 +4,7 @@ import { Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { pageHead } from "#lib/site"
 import { BlurFade } from "#ui/blur-fade"
-import { Notice, ProjectCard } from "#ui/cards"
+import { BackToMore, Notice, ProjectCard } from "#ui/cards"
 import { MagneticList } from "#ui/magnetic-list"
 import { CardsSkeleton } from "#ui/skeleton"
 import { Swap } from "#ui/swap"
@@ -20,6 +20,7 @@ export const Projects = Html.component({
     head: () => pageHead({ title: "Project", description: "MVIGI Project", path: "/projects" }),
     view: (h) =>
         h.section.class("flex flex-col space-y-3").children(
+            BackToMore(h),
             BlurFade(h, 1).children(h.h1.class("px-2 font-medium").children("My Project")),
             Swap(h, {
                 key: "projects",
