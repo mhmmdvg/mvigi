@@ -26,14 +26,9 @@
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
   },
-  "overrides": {
-    "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c8278e18ceea2ef0aa153d1b78fb69a8694a"
-  },
   "dependencies": {
-    "@effect/ui": "https://pkg.pr.new/Effect-TS/ui/@effect/ui@9a74c8278e18ceea2ef0aa153d1b78fb69a8694a",
-    "@effect/ui-kit": "https://pkg.pr.new/Effect-TS/ui/@effect/ui-kit@9a74c8278e18ceea2ef0aa153d1b78fb69a8694a",
     "@vercel/og": "^0.6.2",
-    "effect": "^4.1.7",
+    "effect": "^4.2.0",
     "shiki": "^1.14.1",
     "tailwind-merge": "^3.7.1"
   }

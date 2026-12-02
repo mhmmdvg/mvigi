@@ -1,5 +1,5 @@
-import { Head } from "@effect/ui"
-import { HtmlHead } from "@effect/ui/html"
+import { Head } from "effect/ui"
+import { HtmlHead } from "effect/ui/html"
 
 export const baseUrl = "https://mvigi.vercel.app"
 

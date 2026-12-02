@@ -1,6 +1,6 @@
 import { GetDetail, ListJobs, ListPosts, ListProjects } from "#queries/content"
-import { Component, Router, UiSchema } from "@effect/ui"
-import { Html, HtmlHead } from "@effect/ui/html"
+import { Component, Router, UiSchema } from "effect/ui"
+import { Html, HtmlHead } from "effect/ui/html"
 import { Schema } from "effect"
 import { Notice } from "#ui/cards"
 import { Dock } from "#ui/dock"

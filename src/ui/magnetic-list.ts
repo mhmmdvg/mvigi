@@ -1,5 +1,5 @@
-import { type Component, Mount, type View } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
+import { type Component, Mount, type View } from "effect/ui"
+import type { Html } from "effect/ui/html"
 import { Effect } from "effect"
 
 /** Moves the list's pill (its first child) to the link that is pointed at or focused. */

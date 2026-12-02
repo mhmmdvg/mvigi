@@ -1,6 +1,6 @@
 import { fetchPage, layerPages } from "#lib/pages"
-import { Router } from "@effect/ui"
-import { BrowserRouter, HtmlHydrate } from "@effect/ui/html"
+import { Router } from "effect/ui"
+import { BrowserRouter, HtmlHydrate } from "effect/ui/html"
 import { Effect } from "effect"
 import { App } from "./App.ts"
 import { AppRoute } from "./routes.ts"

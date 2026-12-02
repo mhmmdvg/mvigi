@@ -1,4 +1,4 @@
-import { plugin as effectServer } from "@effect/ui/html/HtmlServerVite"
+import { plugin as effectServer } from "effect/ui/html/HtmlServerVite"
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig, loadEnv } from "vite"
 import { labCode } from "./scripts/lab-code.ts"

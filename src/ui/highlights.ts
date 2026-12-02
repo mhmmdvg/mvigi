@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import { AsyncResult } from "effect/reactivity"
 import type { ContentError, Project as ProjectItem } from "#domain/content"
 import { ProjectsSkeleton } from "#ui/skeleton"

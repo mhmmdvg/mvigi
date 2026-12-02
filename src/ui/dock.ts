@@ -1,5 +1,5 @@
-import { Command, Component, UiSchema } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { Command, Component, UiSchema } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Effect, Schema } from "effect"
 import { FlaskIcon, HomeIcon, PackageIcon, SquareIcon } from "#ui/icons"
 import { AppRoute } from "../routes.ts"

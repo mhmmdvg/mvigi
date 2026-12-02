@@ -1,5 +1,5 @@
-import { Subscription, UiSchema, type View } from "@effect/ui"
-import { Html } from "@effect/ui/html"
+import { Subscription, UiSchema, type View } from "effect/ui"
+import { Html } from "effect/ui/html"
 import { Effect, Schema, Stream } from "effect"
 
 const SwapMessage = UiSchema.TaggedEnum({ ShowedSkeleton: {}, FinishedFade: {} })

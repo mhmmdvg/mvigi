@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import type { LabSlug } from "#lib/labs"
 import { DockLab } from "#ui/labs/dock"
 import { MarqueeLab } from "#ui/labs/marquee"

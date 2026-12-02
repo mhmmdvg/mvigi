@@ -1,5 +1,5 @@
 import { ListProjects } from "#queries/content"
-import { Html } from "@effect/ui/html"
+import { Html } from "effect/ui/html"
 import { Schema } from "effect"
 import { pageHead } from "#lib/site"
 import { BlurFade } from "#ui/blur-fade"
