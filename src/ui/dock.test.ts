@@ -1,6 +1,6 @@
 import { test } from "bun:test"
-import { HtmlLocator, HtmlScene } from "@effect/ui/html/testing"
-import { Locator } from "@effect/ui/testing"
+import { HtmlLocator, HtmlScene } from "effect/ui/html/testing"
+import { Locator } from "effect/ui/testing"
 import { Dock } from "#ui/dock"
 
 const names = ["Home", "Labs", "More"]

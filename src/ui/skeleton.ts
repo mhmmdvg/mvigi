@@ -1,5 +1,5 @@
-import type { View } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
+import type { View } from "effect/ui"
+import type { Html } from "effect/ui/html"
 import { ArrowLeftIcon } from "#ui/icons"
 
 const pulse = "animate-pulse rounded-md bg-primary/10"

@@ -1,5 +1,5 @@
-import type { View } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
+import type { View } from "effect/ui"
+import type { Html } from "effect/ui/html"
 import { ArrowRightIcon } from "#ui/icons"
 
 const ArrowLink = <M>(h: Html.H<M>, href: string, label: string) =>

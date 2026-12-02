@@ -1,4 +1,4 @@
-import { Command } from "@effect/ui"
+import { Command } from "effect/ui"
 import { Effect, Schema } from "effect"
 
 /** Copies text, or the page's address when it's null. It reports whether the browser allowed it. */
