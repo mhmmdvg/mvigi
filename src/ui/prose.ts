@@ -1,5 +1,5 @@
-import type { View } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
+import type { View } from "effect/ui"
+import type { Html } from "effect/ui/html"
 import type { Block, Run } from "#domain/content"
 import { CodeBlock } from "#ui/code"
 

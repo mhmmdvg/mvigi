@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html"
+import type { Html } from "effect/ui/html"
 import type { Job, PostItem, Project } from "#domain/content"
 import { formatDate, formatMonth } from "#lib/format"
 import { ArrowLeftIcon } from "#ui/icons"

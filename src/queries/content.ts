@@ -1,5 +1,5 @@
 import { ContentError, Detail, Job, Kind, PostItem, Project } from "#domain/content"
-import { Query } from "@effect/ui"
+import { Query } from "effect/ui"
 import { Context, Effect, Schema } from "effect"
 
 type Answer<A> = Effect.Effect<A, ContentError>

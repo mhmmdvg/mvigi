@@ -1,5 +1,5 @@
-import { Component, Mount } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
+import { Component, Mount } from "effect/ui"
+import type { Html } from "effect/ui/html"
 import { Effect } from "effect"
 
 /** Plays the element's paused animation the first time it's scrolled into view. */

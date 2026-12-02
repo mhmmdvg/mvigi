@@ -1,5 +1,5 @@
-import type { View } from "@effect/ui"
-import type { Html } from "@effect/ui/html"
+import type { View } from "effect/ui"
+import type { Html } from "effect/ui/html"
 import { buttonVariants } from "#ui/button"
 import { ArrowRightIcon } from "#ui/icons"
 import { AppRoute } from "../routes.ts"
