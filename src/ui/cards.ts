@@ -1,6 +1,7 @@
 import type { Html } from "@effect/ui/html"
 import type { Job, PostItem, Project } from "#domain/content"
 import { formatDate, formatMonth } from "#lib/format"
+import { ArrowLeftIcon } from "#ui/icons"
 import { AppRoute } from "../routes.ts"
 
 // No background of its own: the pill of `MagneticList` shows through from behind.
@@ -48,3 +49,10 @@ export const Notice = <M>(h: Html.H<M>, status: "missing" | "failed", text: stri
         .class("flex h-auto w-full grow flex-col items-center justify-center")
         .attr("data-page", status)
         .children(h.h2.class("text-center font-medium text-accent-foreground").children(text))
+
+/** The way back to More, on the pages that open from it. */
+export const BackToMore = <M>(h: Html.H<M>) =>
+    h.a
+        .class("mb-12 flex flex-row items-center space-x-2 self-start px-2")
+        .attr("href", AppRoute.More.href())
+        .children(ArrowLeftIcon(h, "size-4"), h.span.class("text-sm").children("back"))

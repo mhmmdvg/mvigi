@@ -4,7 +4,7 @@ import { Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { pageHead } from "#lib/site"
 import { BlurFade } from "#ui/blur-fade"
-import { Notice, PostRow } from "#ui/cards"
+import { BackToMore, Notice, PostRow } from "#ui/cards"
 import { MagneticList } from "#ui/magnetic-list"
 import { PostRowsSkeleton } from "#ui/skeleton"
 import { Swap } from "#ui/swap"
@@ -26,6 +26,7 @@ export const Blog = Html.component({
         }),
     view: (h) =>
         h.section.class("flex flex-col space-y-3").children(
+            BackToMore(h),
             BlurFade(h, 1).children(h.h1.class("px-2 text-muted-foreground").children("My Blog")),
             Swap(h, {
                 key: "posts",
