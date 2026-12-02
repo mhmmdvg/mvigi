@@ -67,7 +67,7 @@ export const More = Html.component({
 }).make({
     init: () => ({}),
     update: {},
-    head: () => pageHead({ title: "MVIGI", description: "MVIGI", path: "/more" }),
+    head: () => pageHead({ title: "More", description: "More resources", path: "/more" }),
     view: (h) =>
         h.div.class("flex flex-col space-y-12").children(
             Section(h, {
