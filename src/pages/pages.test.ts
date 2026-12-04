@@ -29,7 +29,7 @@ const pages = {
     "/blog": ["My Blog", "Post One"],
     "/projects": ["My Project", "Project One"],
     "/blog/a": ["Post One", "back to all post"],
-    "/nothing": ["This page could not be found."]
+    "/nothing": ["This page could not be found"]
 }
 
 for (const [url, texts] of Object.entries(pages))
@@ -67,4 +67,11 @@ test("the Labs page draws every lab's component, not only its name", async () =>
     // Something each component draws, which nothing else on the page has.
     const drawn = { dock: 'aria-label="Profile"', marquee: "@leerob", notification: "Follow you!" }
     for (const lab of labs) expect(html).toContain(drawn[lab.slug])
+})
+
+test("an empty list says so, and is not marked missing or failed", async () => {
+    const empty = Content.of({ ...content, posts: () => Effect.succeed([]) })
+    const html = await renderPage("/blog", empty)
+    expect(html).toContain("No posts yet")
+    expect(html).not.toContain("data-page=")
 })

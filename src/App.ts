@@ -2,7 +2,7 @@ import { GetDetail, ListJobs, ListPosts, ListProjects } from "#queries/content"
 import { Component, Router, UiSchema } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
 import { Schema } from "effect"
-import { Notice } from "#ui/cards"
+import { NotFound } from "#ui/not-found"
 import { Dock } from "#ui/dock"
 import { Blog } from "./pages/blog/Blog.ts"
 import { Post } from "./pages/blog/Post.ts"
@@ -56,7 +56,7 @@ export const App = Html.component({
                         Post: ({ params }) => Post(h, { key, props: params }),
                         Projects: () => Projects(h, { key }),
                         More: () => More(h, { key }),
-                        NotFound: () => Notice(h, "missing", "This page could not be found.")
+                        NotFound: () => NotFound(h)
                     })
                 ),
                 // Sub-pages have their own way back, so the dock shows only on the main pages.

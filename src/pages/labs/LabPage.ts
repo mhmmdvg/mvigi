@@ -6,7 +6,7 @@ import { formatMonth } from "#lib/format"
 import { labs } from "#lib/labs"
 import { pageHead } from "#lib/site"
 import { BlurFade } from "#ui/blur-fade"
-import { Notice } from "#ui/cards"
+import { NotFound, StatePage } from "#ui/not-found"
 import { CodeBlock } from "#ui/code"
 import { CodeTabs } from "#ui/code-tabs"
 import { Lab } from "#ui/lab"
@@ -51,10 +51,10 @@ export const LabPage = Html.component({
             content: [
                 AsyncResult.match(h.queries.detail, {
                     onInitial: () => null,
-                    onFailure: () => Notice(h, "failed", "This lab couldn't be loaded"),
+                    onFailure: () => StatePage(h, "failed", "This lab couldn't be loaded"),
                     onSuccess: ({ value: detail }) => {
                         const lab = labs.find((lab) => lab.slug === detail?.entry.slug)
-                        if (!detail || !lab) return Notice(h, "missing", "Component Not Found")
+                        if (!detail || !lab) return NotFound(h, "This component could not be found")
                         return h.article.class("space-y-7").children(
                             BlurFade(h, 1).children(
                                 ShareBar(h, {

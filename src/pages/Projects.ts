@@ -4,7 +4,8 @@ import { Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { pageHead } from "#lib/site"
 import { BlurFade } from "#ui/blur-fade"
-import { BackToMore, Notice, ProjectCard } from "#ui/cards"
+import { StatePage } from "#ui/not-found"
+import { BackToMore, ProjectCard } from "#ui/cards"
 import { MagneticList } from "#ui/magnetic-list"
 import { CardsSkeleton } from "#ui/skeleton"
 import { Swap } from "#ui/swap"
@@ -29,21 +30,23 @@ export const Projects = Html.component({
                 content: [
                     AsyncResult.match(h.queries.items, {
                         onInitial: () => null,
-                        onFailure: () => Notice(h, "failed", "This page couldn't be loaded"),
+                        onFailure: () => StatePage(h, "failed", "This page couldn't be loaded"),
                         onSuccess: ({ value: items }) =>
-                            MagneticList(
-                                h,
-                                "flex flex-col space-y-3",
-                                items.map((item, i) =>
-                                    h.div
-                                        .key(String(i))
-                                        .children(
-                                            BlurFade(h, 2 + i * 1.25, { side: true }).children(
-                                                ProjectCard(h, item, { date: true })
-                                            )
-                                        )
-                                )
-                            )
+                            items.length === 0
+                                ? StatePage(h, "empty", "No projects yet")
+                                : MagneticList(
+                                      h,
+                                      "flex flex-col space-y-3",
+                                      items.map((item, i) =>
+                                          h.div
+                                              .key(String(i))
+                                              .children(
+                                                  BlurFade(h, 2 + i * 1.25, { side: true }).children(
+                                                      ProjectCard(h, item, { date: true })
+                                                  )
+                                              )
+                                      )
+                                  )
                     })
                 ]
             })
