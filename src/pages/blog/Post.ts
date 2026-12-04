@@ -4,7 +4,7 @@ import { Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { pageHead } from "#lib/site"
 import { BlurFade } from "#ui/blur-fade"
-import { Notice } from "#ui/cards"
+import { NotFound, StatePage } from "#ui/not-found"
 import { Prose } from "#ui/prose"
 import { PostSkeleton } from "#ui/skeleton"
 import { Swap } from "#ui/swap"
@@ -41,10 +41,10 @@ export const Post = Html.component({
             content: [
                 AsyncResult.match(h.queries.detail, {
                     onInitial: () => null,
-                    onFailure: () => Notice(h, "failed", "This post couldn't be loaded"),
+                    onFailure: () => StatePage(h, "failed", "This post couldn't be loaded"),
                     onSuccess: ({ value: post }) =>
                         post === null
-                            ? Notice(h, "missing", "Content Not Found")
+                            ? NotFound(h, "This post could not be found")
                             : h.article.class("space-y-7").children(
                                   BlurFade(h, 1).children(
                                       ShareBar(h, {

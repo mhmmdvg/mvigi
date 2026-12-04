@@ -4,7 +4,8 @@ import { Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { pageHead } from "#lib/site"
 import { BlurFade } from "#ui/blur-fade"
-import { BackToMore, Notice, PostRow } from "#ui/cards"
+import { StatePage } from "#ui/not-found"
+import { BackToMore, PostRow } from "#ui/cards"
 import { MagneticList } from "#ui/magnetic-list"
 import { PostRowsSkeleton } from "#ui/skeleton"
 import { Swap } from "#ui/swap"
@@ -35,17 +36,21 @@ export const Blog = Html.component({
                 content: [
                     AsyncResult.match(h.queries.items, {
                         onInitial: () => null,
-                        onFailure: () => Notice(h, "failed", "This page couldn't be loaded"),
+                        onFailure: () => StatePage(h, "failed", "This page couldn't be loaded"),
                         onSuccess: ({ value: items }) =>
-                            MagneticList(
-                                h,
-                                "flex flex-col",
-                                items.map((item, i) =>
-                                    h.div
-                                        .key(String(i))
-                                        .children(BlurFade(h, 4 + i * 1.25, { side: true }).children(PostRow(h, item)))
-                                )
-                            )
+                            items.length === 0
+                                ? StatePage(h, "empty", "No posts yet")
+                                : MagneticList(
+                                      h,
+                                      "flex flex-col",
+                                      items.map((item, i) =>
+                                          h.div
+                                              .key(String(i))
+                                              .children(
+                                                  BlurFade(h, 4 + i * 1.25, { side: true }).children(PostRow(h, item))
+                                              )
+                                      )
+                                  )
                     })
                 ]
             })

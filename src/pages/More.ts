@@ -41,15 +41,19 @@ const Section = <M, A extends { readonly title: string; readonly date: string }>
                     onInitial: () => null,
                     onFailure: () => Notice(h, "failed", "This section couldn't be loaded"),
                     onSuccess: ({ value }) =>
-                        MagneticList(
-                            h,
-                            "flex flex-col space-y-2",
-                            value.map((item, i) =>
-                                h.div
-                                    .key(String(i))
-                                    .children(BlurFade(h, options.step + 1 + i * 1.25).children(options.card(item)))
-                            )
-                        )
+                        value.length === 0
+                            ? h.p.class("px-2 text-sm text-muted-foreground").children("Nothing here yet")
+                            : MagneticList(
+                                  h,
+                                  "flex flex-col space-y-2",
+                                  value.map((item, i) =>
+                                      h.div
+                                          .key(String(i))
+                                          .children(
+                                              BlurFade(h, options.step + 1 + i * 1.25).children(options.card(item))
+                                          )
+                                  )
+                              )
                 })
             ]
         })

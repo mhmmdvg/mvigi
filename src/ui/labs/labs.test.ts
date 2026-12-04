@@ -75,5 +75,5 @@ test("every lab has a different slug", () => {
 })
 
 test("a lab that doesn't exist says so", async () => {
-    expect(await renderPage("/labs/nope", content)).toContain("Component Not Found")
+    expect(await renderPage("/labs/nope", content)).toContain("This component could not be found")
 })
